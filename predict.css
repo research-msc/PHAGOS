@@ -1,4 +1,7 @@
 
+/* =========================================
+   PHAGOS PREDICTION PAGE
+   ========================================= */
 
 .predict-page {
     margin: 0;
@@ -69,11 +72,27 @@
 .predict-description {
     font-size: 1.05rem;
     margin: 0 0 16px;
+    max-width: 750px;
 }
 
 .predict-banner .lead {
     font-size: .85rem;
     margin: 0;
+}
+
+.predict-mode {
+    display: inline-block;
+    padding: 5px 14px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 999px;
+    background: rgba(255,255,255,.12);
+    color: #ffffff;
+    font-size: .8rem;
+    font-weight: 500;
+}
+
+.predict-mode:empty {
+    display: none;
 }
 
 /* =========================================
@@ -154,8 +173,10 @@
 }
 
 .predict-row textarea {
-    min-height: 115px;
+    min-height: 130px;
     resize: vertical;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
 }
 
 .predict-row textarea::placeholder {
@@ -177,6 +198,7 @@
 .predict-file-row {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 12px;
     margin-top: 12px;
     min-width: 0;
@@ -199,12 +221,14 @@
     cursor: pointer;
     flex-shrink: 0;
 
-    transition: .2s;
+    transition:
+        background .2s,
+        color .2s;
 }
 
 .predict-file-button:hover {
     background: var(--brand);
-    color: white;
+    color: #ffffff;
 }
 
 .predict-file-input {
@@ -223,6 +247,7 @@
 }
 
 .predict-file-name {
+    flex: 1 1 120px;
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -255,7 +280,12 @@
 
     border-radius: 999px;
     cursor: pointer;
-    transition: .2s;
+
+    transition:
+        background .2s,
+        border-color .2s,
+        transform .2s,
+        box-shadow .2s;
 }
 
 .predict-run {
@@ -270,7 +300,7 @@
     min-width: 245px;
 }
 
-.predict-run:hover {
+.predict-run:hover:not(:disabled) {
     transform: translateY(-2px);
     box-shadow: var(--shadow);
 }
@@ -286,16 +316,28 @@
     color: var(--brand);
 }
 
-.predict-reset:hover {
+.predict-reset:hover:not(:disabled) {
     border-color: var(--accent);
     background: var(--soft);
+}
+
+.predict-actions button:disabled {
+    cursor: not-allowed;
+    opacity: .55;
+    transform: none;
+    box-shadow: none;
 }
 
 .predict-note {
     text-align: center;
     color: var(--muted);
     font-size: .8rem;
+    line-height: 1.6;
     margin: 12px 0 0;
+}
+
+.predict-note:empty {
+    display: none;
 }
 
 /* =========================================
@@ -323,7 +365,10 @@
 
 .predict-result-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+    align-items: stretch;
     gap: 18px;
 }
 
@@ -338,6 +383,8 @@
     border-radius: var(--radius);
     box-shadow: var(--shadow);
 
+    min-width: 0;
+    min-height: 150px;
     padding: 24px;
     text-align: center;
 }
@@ -345,39 +392,90 @@
 .predict-score-card span {
     color: var(--muted);
     font-size: .9rem;
+    font-weight: 500;
 }
 
 .predict-score-card output {
     display: block;
+    max-width: 100%;
 
     color: var(--brand);
     font-family: "Oswald", sans-serif;
-    font-size: 3rem;
+    font-size: clamp(2.5rem, 5vw, 3rem);
     font-weight: 700;
 
     line-height: 1.3;
     padding-top: 8px;
+    overflow-wrap: anywhere;
 }
 
-.predict-caution {
+/* =========================================
+   RESEARCH INFORMATION PANEL
+   CORRECTED TEXT LAYOUT
+   ========================================= */
+
+.predict-page .predict-caution {
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    gap: 10px;
 
     background: var(--soft);
     border-left: 4px solid var(--accent);
     border-radius: 10px;
 
-    padding: 20px;
+    min-width: 0;
+    padding: 22px 24px;
 
     color: var(--ink);
     font-size: .9rem;
+    line-height: 1.7;
+    text-align: left;
 }
+
+.predict-page .predict-caution strong {
+    display: block;
+    width: 100%;
+
+    color: var(--brand-dark);
+    font-size: .95rem;
+    font-weight: 700;
+
+    margin: 0;
+}
+
+.predict-page .predict-caution p {
+    display: block;
+    width: 100%;
+
+    color: var(--ink);
+    font-size: .85rem;
+    line-height: 1.7;
+
+    margin: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.predict-caution:empty {
+    display: none;
+}
+
+/* =========================================
+   APPLICATION STATUS
+   ========================================= */
 
 .predict-status {
     min-height: 1.5em;
     margin: 20px 0;
+    padding: 0;
+
     color: var(--muted);
     font-size: .9rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
 }
 
 /* =========================================
@@ -422,19 +520,27 @@
 }
 
 .predict-validation dt {
+    flex: 1 1 50%;
+    min-width: 0;
+
     font-size: .92rem;
     font-weight: 500;
+    overflow-wrap: anywhere;
 }
 
 .predict-validation dd {
+    flex: 0 1 auto;
+    min-width: 0;
+
     margin: 0;
     text-align: right;
     color: var(--muted);
     font-size: .85rem;
+    overflow-wrap: anywhere;
 }
 
 .predict-validation dd[data-state="present"] {
-    color: var(--green);
+    color: var(--green, #16804b);
     font-weight: 600;
 }
 
@@ -482,7 +588,7 @@
 }
 
 /* =========================================
-   TABLET AND MOBILE
+   TABLET RESPONSIVENESS
    ========================================= */
 
 @media (max-width: 1000px) {
@@ -492,12 +598,25 @@
         font-size: .85rem;
     }
 
+    .predict-row {
+        grid-template-columns: 180px minmax(0, 1fr);
+        gap: 16px;
+    }
+
 }
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
 
 @media (max-width: 760px) {
 
     .predict-page .predict-banner {
         padding: 32px 0;
+    }
+
+    .predict-description {
+        font-size: .95rem;
     }
 
     .predict-workspace {
@@ -518,8 +637,25 @@
         display: none;
     }
 
+    .predict-row textarea {
+        min-height: 120px;
+    }
+
+    .predict-row select,
+    .predict-row textarea {
+        font-size: 16px;
+    }
+
     .predict-result-grid {
         grid-template-columns: 1fr;
+    }
+
+    .predict-score-card {
+        min-height: 130px;
+    }
+
+    .predict-page .predict-caution {
+        padding: 18px;
     }
 
     .predict-actions button {
@@ -537,6 +673,73 @@
     .predict-validation dt,
     .predict-validation dd {
         font-size: .8rem;
+    }
+
+    .predict-status {
+        font-size: .85rem;
+    }
+
+}
+
+/* =========================================
+   SMALL MOBILE SCREENS
+   ========================================= */
+
+@media (max-width: 420px) {
+
+    .predict-container {
+        width: 94%;
+    }
+
+    #preview-form {
+        padding: 12px;
+    }
+
+    .predict-row {
+        padding: 12px;
+    }
+
+    .predict-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .predict-actions button {
+        width: 100%;
+    }
+
+    .predict-validation dl > div {
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .predict-validation dt {
+        flex-basis: 100%;
+    }
+
+    .predict-validation dd {
+        text-align: left;
+    }
+
+    .predict-footer .predict-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+/* =========================================
+   REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .predict-page *,
+    .predict-page *::before,
+    .predict-page *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
     }
 
 }
