@@ -1,1 +1,1 @@
-window.PHAGOS_API_BASE = "https://onrender.com";
+https://phagos-model-api.onrender.com/docs#/default/predict_predict_post
